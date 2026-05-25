@@ -54,6 +54,12 @@ public class ArrayTest {
     }
 
     @Test
+    public void testArrayEquality() {
+        Object retVals = BRunUtil.invoke(compileResult, "testArrayEquality");
+        Assert.assertEquals(retVals, Boolean.TRUE,"Array equality check failed");
+    }
+
+    @Test
     public void testFloatArrayLength() {
         BArray arrayValue = ValueCreator.createArrayValue(TypeCreator.createArrayType(PredefinedTypes.TYPE_FLOAT));
         arrayValue.add(0, 10f);

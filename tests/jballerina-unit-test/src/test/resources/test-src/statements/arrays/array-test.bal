@@ -286,3 +286,10 @@ function testUpdatingJsonTupleViaArrayTypedVar() {
     }
     panic error("AssertionError", message = "expected 'hello=world 2', found '" + a.toString() +"'");
 }
+
+function testArrayEquality() returns boolean {
+    int[] arr1 = [1, 2, 3];
+    int[] arr2 = [1, 2, 3];
+    int[] arr3 = [1, 2, 4];
+    return arr1 == arr2 && !(arr1 == arr3);
+}
